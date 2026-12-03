@@ -82,9 +82,15 @@ About phishing;
 Phishing is a type of cyber attack that tricks people into giving out personal sensitive infomation to cyber attaker 
 that pretend to be a trustworthy source. This project only focuses on phicng attack in emails.
 
+##Reproducing the data
+
+To clean the data sets and save them to clean: The file raw_to_clean_data.R has to be run until the section Creating Chart
+
 ##AI log
 
 As of now, no AI has been used in the making of this project
+
+
 
 
 

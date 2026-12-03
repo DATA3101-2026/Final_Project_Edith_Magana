@@ -80,7 +80,15 @@ write.csv(df2, "data/clean/phishing_email2.csv", row.names = F)
 no_links <- df1 |> 
   filter(is.na(URLs))
 
+links <- df1 |> 
+  filter(!is.na(URLs))
+
 safe_obs_nolinks <- no_links |>
+  filter(Email.Type == "Safe Email") |>
+  count() |>
+  as.integer()
+
+safe_obs_links <- links |>
   filter(Email.Type == "Safe Email") |>
   count() |>
   as.integer()
@@ -90,13 +98,134 @@ phishing_obs_nolinks <- no_links |>
   count() |>
   as.integer()
 
+phishing_obs_links <- links |>
+  filter(Email.Type == "Phishing Email") |>
+  count() |>
+  as.integer()
+
 no_links <- tibble(
   label = c("Safe Email", "Phishing Emial"),
   num = c(safe_obs_nolinks, phishing_obs_nolinks)
 )
 
+links <- tibble(
+  label = c("Safe Email", "Phishing Emial"),
+  num = c(safe_obs_links, phishing_obs_links)
+)
+
 ggplot(no_links, aes(x = label, y = num)) +
-  geom_col(fill = "blue") +
-  labs(title = "Observation types for email with no links", x = "Category", y = "Number of emails")
+  geom_col(fill = "black") +
+  labs(title = "Observation types for emails with no links", x = "Category", y = "Number of emails")
+
+ggplot(links, aes(x = label, y = num)) +
+  geom_col(fill = "black") +
+  labs(title = "Observation types for emails with links", x = "Category", y = "Number of emails")
+#endregion
+
+#region #Graph Money##################
+no_money <- df1 |> 
+  filter(is.na(Money))
+
+money <- df1 |> 
+  filter(!is.na(Money))
+
+safe_obs_nomoney <- no_money |>
+  filter(Email.Type == "Safe Email") |>
+  count() |>
+  as.integer()
+
+safe_obs_money <- money |>
+  filter(Email.Type == "Safe Email") |>
+  count() |>
+  as.integer()
+
+phishing_obs_nomoney <- no_money |>
+  filter(Email.Type == "Phishing Email") |>
+  count() |>
+  as.integer()
+
+phishing_obs_money <- money |>
+  filter(Email.Type == "Phishing Email") |>
+  count() |>
+  as.integer()
+
+no_money <- tibble(
+  label = c("Safe Email", "Phishing Emial"),
+  num = c(safe_obs_nomoney, phishing_obs_nomoney)
+)
+
+money <- tibble(
+  label = c("Safe Email", "Phishing Emial"),
+  num = c(safe_obs_money, phishing_obs_money)
+)
+
+ggplot(no_money, aes(x = label, y = num)) +
+  geom_col(fill = "black") +
+  labs(title = "Observation types for emails with no money requests", x = "Category", y = "Number of emails")
+
+ggplot(money, aes(x = label, y = num)) +
+  geom_col(fill = "black") +
+  labs(title = "Observation types for emails with money requests", x = "Category", y = "Number of emails")
+#endregion
+
+#region #Graph Buzzwords############################
+no_buzz <- df1 |> 
+  filter(is.na(Buzzwords))
+
+buzz <- df1 |> 
+  filter(!is.na(Buzzwords))
+
+safe_obs_nobuzz <- no_buzz |>
+  filter(Email.Type == "Safe Email") |>
+  count() |>
+  as.integer()
+
+safe_obs_buzz <- buzz |>
+  filter(Email.Type == "Safe Email") |>
+  count() |>
+  as.integer()
+
+phishing_obs_nobuzz <- no_buzz |>
+  filter(Email.Type == "Phishing Email") |>
+  count() |>
+  as.integer()
+
+phishing_obs_buzz <- buzz |>
+  filter(Email.Type == "Phishing Email") |>
+  count() |>
+  as.integer()
+
+no_buzz <- tibble(
+  label = c("Safe Email", "Phishing Emial"),
+  num = c(safe_obs_nobuzz, phishing_obs_nobuzz)
+)
+
+buzz <- tibble(
+  label = c("Safe Email", "Phishing Emial"),
+  num = c(safe_obs_buzz, phishing_obs_buzz)
+)
+
+ggplot(no_buzz, aes(x = label, y = num)) +
+  geom_col(fill = "black") +
+  labs(title = "Observation types for emails with no buzzwords", x = "Category", y = "Number of emails")
+
+ggplot(buzz, aes(x = label, y = num)) +
+  geom_col(fill = "black") +
+  labs(title = "Observation types for emails with buzzwords", x = "Category", y = "Number of emails")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #endregion
